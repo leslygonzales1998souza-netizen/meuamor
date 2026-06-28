@@ -1,0 +1,102 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #03050a; /* Céu noturno profundo */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ==========================================
+   CÉU ESTRELADO DE FUNDO
+========================================== */
+.estrelas-fundo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    /* Múltiplas estrelas geradas via box-shadow */
+    box-shadow: 
+        10vw 20vh #fff, 45vw 15vh #fff, 85vw 30vh #fff, 25vw 55vh #fff,
+        70vw 75vh #fff, 15vw 85vh #fff, 60vw 40vh #fff, 90vw 65vh #fff,
+        35vw 10vh #fff, 50vw 85vh #fff, 80vw 10vh #fff, 05vw 45vh #fff,
+        20vw 15vh #fff, 65vw 25vh #fff, 95vw 15vh #fff, 40vw 70vh #fff;
+    z-index: 0;
+    animation: piscarFundo 4s infinite alternate ease-in-out;
+}
+
+.estrelas-fundo::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    box-shadow: 
+        15vw 30vh #fff, 55vw 05vh #fff, 75vw 40vh #fff, 30vw 80vh #fff,
+        85vw 85vh #fff, 08vw 70vh #fff, 50vw 50vh #fff, 92vw 45vh #fff;
+    animation: piscarFundo 3s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes piscarFundo {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.8; }
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* ==========================================
+   TEXTO CENTRALIZADO COM EFEITO PULSAR
+========================================== */
+.conteudo-central {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+    padding: 20px;
+    max-width: 90vw; /* Garante boa exibição em telas de celular */
+}
+
+.linha-texto {
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 12px 0;
+    animation: pulsarBrilho 2s infinite alternate ease-in-out;
+}
+
+.principal {
+    font-size: 34px;
+}
+
+.secundaria {
+    font-size: 16px;
+    color: #e0e0e0;
+    font-weight: 500;
+    letter-spacing: 2px;
+    line-height: 1.4;
+}
+
+@keyframes pulsarBrilho {
+    0% {
+        transform: scale(0.96);
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    100% {
+        transform: scale(1.04);
+        text-shadow: 0 0 25px rgba(255, 67, 102, 0.8), 0 0 40px rgba(255, 67, 102, 0.4);
+    }
+}
